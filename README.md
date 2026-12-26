@@ -120,6 +120,9 @@ once 720p / 4K timings are known across GPUs.
 * The 3D scene renders at a **fixed 1920x1080 internal resolution** (viewport stretch mode), independent of the
   OS window rect; the check validates that internal size and the start event records the actual `window_size`.
   (First Windows run showed the window client area as 1930x1090, which broke an earlier window-size check.)
+* The benchmark **aborts** (`window_minimised`) if its window is minimised during the timed part: the engine then
+  stops drawing but keeps counting frames, which made sectors up to 10 times too fast. Covering the window with
+  another one makes no difference to the time.
 * The rendering driver is pinned (`--rendering-driver vulkan`); Godot 4.7 defaults to D3D12 on Windows, which
   would make scores incomparable across machines. The start event records the driver used.
 

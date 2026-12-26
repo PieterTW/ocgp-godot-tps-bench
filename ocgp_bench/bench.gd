@@ -596,6 +596,10 @@ func _process(delta: float) -> void:
 		return
 
 	# ---- Measurement ----
+	# A minimised window is not drawn, but frames would still be counted: far too fast a score.
+	if not DisplayServer.window_can_draw() and DisplayServer.get_name() != "headless":
+		_abort("window_minimised", "The benchmark window was minimised, so the run was stopped. Keep the window open until the run ends.")
+		return
 	measured += 1
 	if profile:
 		prof_gpu += RenderingServer.viewport_get_measured_render_time_gpu(prof_rid)
