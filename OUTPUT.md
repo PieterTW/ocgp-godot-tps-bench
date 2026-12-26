@@ -70,6 +70,7 @@ run whose `avg_fps` is inconsistent with `best_ms`).
 |---|---|
 | `fixed_timestep_required` | engine flags missing (`--fixed-fps 60 --disable-vsync`); the wrapper always passes them |
 | `canvas_size_invalid` | internal render size is not the variant's size |
+| `window_minimised` | the window was minimised during the timed part, so frames were counted but not drawn |
 | `invalid_args` | bad `--variant`/`--res`/`--frames`/`--sectors` (or `--variant` mixed with the others) |
 | `gi_unavailable` | `--gi lightmap` requested but this build does not include lightmap data |
 | `invalid_path`, `invalid_activity`, `activity_path_mismatch` | route / robot data missing or inconsistent |
